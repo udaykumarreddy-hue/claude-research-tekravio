@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tekravio Academy — Claude Product Intelligence Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-section">
+        <div class="logo-icon">T</div>
+        <div class="logo-text">
+          <h1>Tekravio</h1>
+          <p>Academy · AI Intel</p>
+        </div>
+      </div>
+      
+      <nav class="nav-menu">
+        <li class="nav-item">
+          <a href="#" class="nav-link active" id="nav-slides" onclick="switchTab('slides')">
+            <span class="nav-icon">📊</span> Client Pitch Slides
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" id="nav-calculator" onclick="switchTab('calculator')">
+            <span class="nav-icon">🧮</span> Pricing Calculator
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" id="nav-playground" onclick="switchTab('playground')">
+            <span class="nav-icon">🧪</span> Live API Playground
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" id="nav-mcp" onclick="switchTab('mcp')">
+            <span class="nav-icon">🔌</span> MCP & Capabilities
+          </a>
+        </li>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="api-key-container">
+          <label class="api-key-label" for="api-key-field">Anthropic API Key</label>
+          <div class="api-key-input-wrapper">
+            <input type="password" id="api-key-field" class="api-key-input" placeholder="sk-ant-api03-..." onchange="saveApiKey()">
+          </div>
+          <span style="font-size: 0.65rem; color: var(--text-secondary); line-height: 1.3;">
+            Stored locally in browser session memory. Only sent to your localhost server.
+          </span>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Tab 1: Client Slides -->
+      <section id="tab-slides" class="tab-content active">
+        <div class="page-header">
+          <h2>Client Presentation Deck</h2>
+          <p>An interactive, high-impact overview to guide enterprise decisions: "Which AI should we use?"</p>
+        </div>
+        
+        <div class="deck-container">
+          <div class="slide-frame" id="slide-frame">
+            
+            <!-- Slide 1: Title -->
+            <div class="slide active" id="slide-1">
+              <h3>Pitching Claude: <span>Why Claude is Built Different</span></h3>
+              <p>Claude is not just another LLM in a crowded market. Built by Anthropic, it represents a fundamental shift in design philosophy, focusing on safety as a core performance feature, long-context coherence, and rigorous instruction following.</p>
+              <div class="slide-grid">
+                <div class="slide-feature">
+                  <h4>Constitutional Safety</h4>
+                  <p>Explicit, rule-bound training instead of crowd-sourced preference learning.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>Frontier Math & Code</h4>
+                  <p>Dominating logic-heavy benchmarks like GPQA and SWE-bench.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Slide 2: Mission -->
+            <div class="slide" id="slide-2">
+              <h3>The Mission: <span>Anthropic vs. OpenAI</span></h3>
+              <p>Anthropic operates as a Public Benefit Corporation (PBC) overseen by the Long-Term Benefit Trust (LTBT), legally protecting their safety mission from commercial venture capital pressures.</p>
+              <div class="slide-grid">
+                <div class="slide-feature">
+                  <h4>OpenAI Capped-Profit</h4>
+                  <p>Incentivized to release products rapidly to capture market value.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>Anthropic PBC Structure</h4>
+                  <p>Chartered to develop AI for the long-term benefit of humanity, enforcing safety at the corporate governance level.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Slide 3: Constitutional AI -->
+            <div class="slide" id="slide-3">
+              <h3>The Engine: <span>Constitutional AI (CAI)</span></h3>
+              <p>CAI replaces traditional RLHF with a two-phase training system. We train the model to critique and revise its own draft responses against a written "Constitution" (principles from Universal Rights, AI safety, and global values).</p>
+              <div class="slide-grid">
+                <div class="slide-feature">
+                  <h4>1. Supervised Phase (SFT)</h4>
+                  <p>Model generates, self-critiques, and self-corrects bad responses recursively.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>2. AI Feedback (RLAIF)</h4>
+                  <p>A second model scores outputs against the constitution to train a robust reward network.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Slide 4: Design Values -->
+            <div class="slide" id="slide-4">
+              <h3>Core Values: <span>Helpful, Harmless, Honest</span></h3>
+              <p>The "HHH" loss functions dictate real behavior, making Claude the safest and most predictable model to deploy in customer-facing and financial operations.</p>
+              <div class="slide-grid">
+                <div class="slide-feature">
+                  <h4>Helpful</h4>
+                  <p>Attempts complex tasks constructively rather than refusing early.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>Harmless</h4>
+                  <p>Refuses malicious tasks (e.g. hacking) but will explain the context safely.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>Honest</h4>
+                  <p>Admits limitations, expresses uncertainty, and avoids hallucinations.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Slide 5: Model Family -->
+            <div class="slide" id="slide-5">
+              <h3>The Portfolio: <span>Claude Model Family</span></h3>
+              <p>The family comprises three standard tiers optimized for speed, intelligence, and budget. All current 4.x/5.x models use a dateless API convention.</p>
+              <div class="slide-grid">
+                <div class="slide-feature">
+                  <h4>🔵 Haiku 4.5</h4>
+                  <p>Efficient speed, budget tasks, 200k window ($1/$5 per M).</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>⚡ Sonnet 4.6</h4>
+                  <p>Balanced, general coding, 1M window ($3/$15 per M).</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>🚀 Opus 4.8</h4>
+                  <p>Frontier logic, deep research, 1M window ($5/$25 per M).</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Slide 6: Long Context -->
+            <div class="slide" id="slide-6">
+              <h3>Scale: <span>Long Context & Attention</span></h3>
+              <p>With a 1-Million token context window, Claude can ingest full codebases or multiple legal contracts. Highly optimized KV Caching and FlashAttention make this cost-effective.</p>
+              <div class="slide-grid">
+                <div class="slide-feature">
+                  <h4>99.9% NIAH Score</h4>
+                  <p>Near-perfect recall of facts hidden deep in long text streams.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>Prompt Caching</h4>
+                  <p>Saves 90% of input token costs when reuse rates are high.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Slide 7: Engineering Power -->
+            <div class="slide" id="slide-7">
+              <h3>Code: <span>SWE-bench & Agentic Development</span></h3>
+              <p>Claude Sonnet 4.6 and Opus 4.8 score top-tier marks on SWE-bench Verified, indicating they can independently fix real production-level bugs in repositories.</p>
+              <div class="slide-grid">
+                <div class="slide-feature">
+                  <h4>Claude Code CLI</h4>
+                  <p>An autonomous agent in your terminal that builds, edits, and tests code.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>Full-Script Generation</h4>
+                  <p>Writes complete logic rather than comments or incomplete placeholders.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Slide 8: Vision & OCR -->
+            <div class="slide" id="slide-8">
+              <h3>Vision: <span>Multimodal Ingestion</span></h3>
+              <p>Claude processes high-resolution charts, financial tables, handwritings, and diagram layouts by splitting images into high-resolution sub-grids.</p>
+              <div class="slide-grid">
+                <div class="slide-feature">
+                  <h4>Structure Transcription</h4>
+                  <p>Flawless conversion of complex tables and charts into structured JSON/CSV.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>Visual OCR Limits</h4>
+                  <p>Cannot process native video; coordinates can drift on tiny objects.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Slide 9: MCP & Computer Use -->
+            <div class="slide" id="slide-9">
+              <h3>Agentic: <span>MCP & Computer Use</span></h3>
+              <p>Anthropic enables models to act inside ecosystems via Model Context Protocol (MCP) and control computer interfaces dynamically.</p>
+              <div class="slide-grid">
+                <div class="slide-feature">
+                  <h4>Model Context Protocol</h4>
+                  <p>Universal adapter connecting Claude to databases, Slack, and internal APIs.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>Computer Use</h4>
+                  <p>Claude takes screenshots, moves mouse, clicks, and types dynamically.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Slide 10: Decision Matrix -->
+            <div class="slide" id="slide-10">
+              <h3>Enterprise: <span>Which Model for Which Task?</span></h3>
+              <p>Select the model tier that aligns your application's speed, context, and intelligence requirements with your operational budget.</p>
+              <div class="slide-grid">
+                <div class="slide-feature">
+                  <h4>Low Latency Customer Chat</h4>
+                  <p>Choose **Haiku 4.5** for high-volume, real-time responses at low cost.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>Developer Tools & Data Pipelines</h4>
+                  <p>Choose **Sonnet 4.6** for balanced coding and data extraction.</p>
+                </div>
+                <div class="slide-feature">
+                  <h4>High-Value Analysis & Math</h4>
+                  <p>Choose **Opus 4.8** with Extended Thinking for deep logic verification.</p>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+          
+          <div class="deck-controls">
+            <button class="btn-deck" id="btn-prev" onclick="changeSlide(-1)" disabled>←</button>
+            <div class="slide-indicators" id="slide-indicators"></div>
+            <button class="btn-deck" id="btn-next" onclick="changeSlide(1)">→</button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab 2: Pricing Calculator -->
+      <section id="tab-calculator" class="tab-content">
+        <div class="page-header">
+          <h2>Dynamic API Pricing Calculator</h2>
+          <p>Compute real-world API costs based on transaction volume, file size, and prompt caching modifiers.</p>
+        </div>
+        
+        <div class="glass-card">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <h3>Transaction Scope</h3>
+              
+              <div class="slider-container">
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span>Monthly Transaction Volume (e.g. support tickets, contracts)</span>
+                    <span class="slider-val" id="val-volume">5,000</span>
+                  </div>
+                  <input type="range" id="input-volume" min="100" max="50000" step="100" value="5000" oninput="calculateCost()">
+                </div>
+                
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span>Average Document Length (Words)</span>
+                    <span class="slider-val" id="val-words">600 words</span>
+                  </div>
+                  <input type="range" id="input-words" min="100" max="10000" step="100" value="600" oninput="calculateCost()">
+                </div>
+                
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span>Model Selection</span>
+                  </div>
+                  <div class="model-radio-group">
+                    <div class="model-radio-card active" id="model-card-haiku" onclick="selectCalcModel('haiku')">
+                      <input type="radio" name="calc-model" value="haiku" checked>
+                      <h4>Haiku 4.5</h4>
+                      <p>$1.00 / $5.00 per M</p>
+                    </div>
+                    <div class="model-radio-card" id="model-card-sonnet" onclick="selectCalcModel('sonnet')">
+                      <input type="radio" name="calc-model" value="sonnet">
+                      <h4>Sonnet 4.6</h4>
+                      <p>$3.00 / $15.00 per M</p>
+                    </div>
+                    <div class="model-radio-card" id="model-card-opus" onclick="selectCalcModel('opus')">
+                      <input type="radio" name="calc-model" value="opus">
+                      <h4>Opus 4.8</h4>
+                      <p>$5.00 / $25.00 per M</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="toggle-container">
+                  <label for="toggle-caching">Enable Prompt Caching (assumes 80% cache hit rate)</label>
+                  <span class="switch">
+                    <input type="checkbox" id="toggle-caching" onchange="calculateCost()" checked>
+                    <span class="slider-switch"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="calc-results">
+              <h3>Projected Monthly API Spend</h3>
+              <div class="cost-display" id="cost-output">$0.00</div>
+              <p class="cost-sub" id="cost-breakdown">
+                Total tokens: 0M Input, 0M Output.<br>
+                Based on a 1.33x words-to-tokens ratio, assuming an average response of 400 words per ticket.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab 3: Interactive Playground -->
+      <section id="tab-playground" class="tab-content">
+        <div class="page-header">
+          <h2>Interactive Prompting Playground</h2>
+          <p>Test Claude-specific prompt structures, XML tagging, and extended thinking mode live using your API key.</p>
+        </div>
+        
+        <div class="playground-layout">
+          
+          <!-- Chat Terminal -->
+          <div class="chat-container">
+            <div class="chat-history" id="chat-history">
+              <div class="chat-msg assistant">
+                <span class="msg-sender">Claude</span>
+                <div class="msg-bubble">
+                  Hello! Input your Anthropic API Key in the sidebar, configure settings on the right, and let's test Claude's reasoning and coding capabilities.
+                </div>
+              </div>
+            </div>
+            
+            <div class="chat-input-area">
+              <textarea id="chat-input" class="chat-textarea" placeholder="Type your prompt here... (Try using XML tags!)" onkeydown="handleChatKey(event)"></textarea>
+              <button class="btn-send" onclick="sendChatMessage()">Send ⚡</button>
+            </div>
+          </div>
+          
+          <!-- Side Controls -->
+          <div class="play-sidebar">
+            <div class="glass-card" style="padding: 1.5rem; margin-bottom: 0;">
+              <h3 style="font-family: var(--font-title); font-size: 1.1rem; margin-bottom: 1.25rem;">Playground Settings</h3>
+              
+              <div class="play-sidebar-controls" style="display: flex; flex-direction: column; gap: 1.25rem;">
+                <div class="control-group">
+                  <label for="play-model">Model Tier</label>
+                  <select id="play-model" class="play-select" onchange="toggleThinkingControl()">
+                    <option value="claude-sonnet-4-6">Claude Sonnet 4.6 (Balanced)</option>
+                    <option value="claude-opus-4-8">Claude Opus 4.8 (Frontier)</option>
+                    <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 (Fast)</option>
+                  </select>
+                </div>
+                
+                <div class="control-group">
+                  <label for="play-system">System Prompt</label>
+                  <textarea id="play-system" class="play-input" style="height: 100px; resize: none;" placeholder="You are a helpful assistant..."></textarea>
+                </div>
+                
+                <div class="toggle-container" id="thinking-toggle-container">
+                  <label for="play-thinking">Extended Thinking</label>
+                  <span class="switch">
+                    <input type="checkbox" id="play-thinking" onchange="toggleThinkingBudgetSlider()" checked>
+                    <span class="slider-switch"></span>
+                  </span>
+                </div>
+                
+                <div class="control-group" id="thinking-budget-group">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary);">
+                    <span>Thinking Budget (Tokens)</span>
+                    <span id="val-thinking-budget">2,048</span>
+                  </div>
+                  <input type="range" id="input-thinking-budget" min="1024" max="4096" step="256" value="2048" oninput="updateThinkingBudgetVal()">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+      <!-- Tab 4: MCP & Capabilities -->
+      <section id="tab-mcp" class="tab-content">
+        <div class="page-header">
+          <h2>Model Context Protocol & Computer Use</h2>
+          <p>Explore Anthropic's open-standard connection protocol (MCP) and desktop control capabilities.</p>
+        </div>
+        
+        <div class="glass-card">
+          <h3>Understanding Model Context Protocol (MCP)</h3>
+          <p style="margin-top: 0.5rem; line-height: 1.6; color: var(--text-secondary);">
+            MCP acts like a **"USB-C port for AI integrations"**. It replaces complex custom connectors with a single protocol, allowing models to read databases, fetch web pages via Puppeteer, query file directories, and communicate with enterprise software like Slack or Linear safely.
+          </p>
+          
+          <div class="mcp-grid">
+            <div class="mcp-card">
+              <div class="mcp-card-header">
+                <div class="mcp-icon">DB</div>
+                <h3>Postgres MCP Server</h3>
+              </div>
+              <p>Allows Claude to safely query database schemas, inspect tables, and run read-only analytical queries to answer client questions.</p>
+              <div class="mcp-tags">
+                <span class="mcp-tag">Database</span>
+                <span class="mcp-tag">SQL</span>
+                <span class="mcp-tag">Data Audit</span>
+              </div>
+            </div>
+            
+            <div class="mcp-card">
+              <div class="mcp-card-header">
+                <div class="mcp-icon">Git</div>
+                <h3>Git & GitHub Server</h3>
+              </div>
+              <p>Allows models to inspect PR diffs, write commits, search issues, and read files in remote repositories autonomously.</p>
+              <div class="mcp-tags">
+                <span class="mcp-tag">Git</span>
+                <span class="mcp-tag">PR Audit</span>
+                <span class="mcp-tag">CI/CD</span>
+              </div>
+            </div>
+            
+            <div class="mcp-card">
+              <div class="mcp-card-header">
+                <div class="mcp-icon">Web</div>
+                <h3>Puppeteer Browser</h3>
+              </div>
+              <p>Enables Claude to navigate websites, click buttons, extract content, and perform live web audits or search actions.</p>
+              <div class="mcp-tags">
+                <span class="mcp-tag">Browser</span>
+                <span class="mcp-tag">Scraping</span>
+                <span class="mcp-tag">Automation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="glass-card">
+          <h3>Computer Use (Beta API)</h3>
+          <p style="margin-top: 0.5rem; line-height: 1.6; color: var(--text-secondary);">
+            Available on Claude Sonnet and Opus, the **Computer Use API** lets Claude control a virtual desktop. The model takes a screen capture, calculates mouse coordinates, and triggers clicks, text inputs, and shortcuts. Due to security risks, it should always run inside isolated Docker containers or virtual machines.
+          </p>
+        </div>
+      </section>
+      
+    </main>
+    
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

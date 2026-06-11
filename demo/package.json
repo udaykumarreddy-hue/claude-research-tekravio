@@ -1,0 +1,13 @@
+{
+  "name": "claude-research-demo",
+  "version": "1.0.0",
+  "description": "Interactive Demo for Claude Research Project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "express": "^4.19.2"
+  }
+}
